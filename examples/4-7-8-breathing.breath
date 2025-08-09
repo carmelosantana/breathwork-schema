@@ -1,0 +1,34 @@
+{
+  "id": "4-7-8-breathing",
+  "name": "4-7-8 Breathing",
+  "description": "A powerful calming technique based on ancient pranayama that helps reduce anxiety and improve sleep quality. Dr. Andrew Weil popularized this specific 4-7-8 pattern as a natural tranquilizer for the nervous system.",
+  "instructions": "Place the tip of your tongue against the tissue ridge behind your upper front teeth. Exhale completely through your mouth, making a whoosh sound. Close your mouth and breathe in quietly through your nose for 4 counts. Hold your breath for 7 counts. Exhale completely through your mouth for 8 counts, making a whoosh sound. This completes one cycle.",
+  "timings": {
+    "in": 4,
+    "hold": 7,
+    "out": 8
+  },
+  "cycles": 4,
+  "recommendedDuration": "5-10 minutes",
+  "benefits": [
+    "Reduces Stress and Anxiety",
+    "Improves Sleep Quality",
+    "Acts as Natural Tranquilizer",
+    "Manages Cravings",
+    "Controls Anger Responses",
+    "Lowers Heart Rate",
+    "Promotes Relaxation Response"
+  ],
+  "category": "Relaxation",
+  "difficulty": "Beginner",
+  "tags": ["anxiety", "sleep", "calm", "relaxation", "tranquilizer"],
+  "media": {
+    "image": "4-7-8-breathing.png",
+    "audioGuide": "4-7-8-breathing.mp3"
+  },
+  "metadata": {
+    "author": "Dr. Andrew Weil",
+    "source": "Traditional Pranayama",
+    "version": "1.0.0"
+  }
+}

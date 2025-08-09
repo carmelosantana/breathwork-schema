@@ -1,0 +1,27 @@
+{
+  "id": "simple-breathing",
+  "name": "Simple Breathing",
+  "description": "Basic natural breathing for beginners, rooted in ancient mindfulness traditions. This foundational practice helps develop breath awareness and is the starting point for more advanced breathing techniques.",
+  "instructions": "Sit comfortably with your spine straight and shoulders relaxed. Close your eyes or soften your gaze. Breathe naturally through your nose, without forcing or controlling the breath. Simply observe the natural rhythm of your breathing. Focus on the sensation of breath entering and leaving your nostrils, or the rise and fall of your chest and belly.",
+  "timings": {
+    "in": 3,
+    "out": 3
+  },
+  "cycles": 10,
+  "recommendedDuration": "5 minutes",
+  "benefits": [
+    "Increases Breath Awareness",
+    "Promotes Deep Relaxation",
+    "Reduces Anxiety and Stress",
+    "Improves Present-Moment Focus",
+    "Builds Foundation for Advanced Practices",
+    "Calms the Nervous System"
+  ],
+  "category": "Meditation",
+  "difficulty": "Beginner",
+  "tags": ["mindfulness", "meditation", "beginner", "awareness", "natural-breathing"],
+  "metadata": {
+    "author": "Traditional Practice",
+    "source": "Basic Mindfulness"
+  }
+}

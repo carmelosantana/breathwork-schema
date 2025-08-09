@@ -1,0 +1,30 @@
+{
+  "id": "box-breathing",
+  "name": "Box Breathing",
+  "description": "A foundational breathing technique that creates a rhythmic, square pattern of breathing. Used by Navy SEALs and elite military units to maintain calm focus under pressure. Also known as square breathing or tactical breathing.",
+  "instructions": "Sit comfortably with your back straight. Inhale slowly through your nose for 4 counts, filling your lungs completely. Hold your breath for 4 counts. Exhale slowly through your mouth for 4 counts, emptying your lungs completely. Hold empty for 4 counts. Visualize tracing the sides of a box as you breathe.",
+  "timings": {
+    "in": 4,
+    "hold": 4,
+    "out": 4,
+    "holdAfterOut": 4
+  },
+  "cycles": 6,
+  "recommendedDuration": "5-15 minutes",
+  "benefits": [
+    "Increases Focus and Concentration",
+    "Reduces Stress and Anxiety",
+    "Improves Emotional Regulation",
+    "Enhances Mental Clarity",
+    "Activates Parasympathetic Nervous System",
+    "Builds Mental Resilience",
+    "Improves Performance Under Pressure"
+  ],
+  "category": "Focus",
+  "difficulty": "Beginner",
+  "tags": ["focus", "concentration", "balance", "military", "tactical", "square-breathing"],
+  "metadata": {
+    "author": "Navy SEALs Training",
+    "source": "Military Breathing Techniques"
+  }
+}

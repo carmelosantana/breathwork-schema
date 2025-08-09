@@ -1,0 +1,11 @@
+# Requirements for testing the Breathwork Schema
+# Install with: pip install -r tests/requirements.txt
+
+# JSON Schema validation library
+jsonschema>=4.0.0
+
+# Optional: Format checking support (includes additional validators)
+# jsonschema[format]>=4.0.0
+
+# Optional: Non-GPL format checking support
+# jsonschema[format-nongpl]>=4.0.0

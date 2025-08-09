@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://breathwork-schema.org/v0.1.0/schema.json",
+  "title": "Breathwork Exercise Schema",
+  "description": "A schema for defining breathwork exercises in a standardized format.",
+  "version": "0.1.0",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Unique identifier for the exercise (e.g., '4-7-8-breathing').",
+      "pattern": "^[a-z0-9-]+$",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name of the breathwork exercise.",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "description": "A short, descriptive summary of the exercise and its purpose.",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "instructions": {
+      "type": "string",
+      "description": "Clear, step-by-step guide for performing the exercise.",
+      "minLength": 1
+    },
+    "timings": {
+      "type": "object",
+      "description": "Timing parameters for a single breath cycle in seconds.",
+      "properties": {
+        "in": {
+          "type": "integer",
+          "description": "Duration for inhalation in seconds.",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "hold": {
+          "type": "integer",
+          "description": "Duration to hold breath after inhalation in seconds.",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "out": {
+          "type": "integer",
+          "description": "Duration for exhalation in seconds.",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "holdAfterOut": {
+          "type": "integer",
+          "description": "Duration to hold breath after exhalation in seconds (optional).",
+          "minimum": 0,
+          "maximum": 120
+        }
+      },
+      "required": ["in", "out"],
+      "additionalProperties": false
+    },
+    "cycles": {
+      "type": "integer",
+      "description": "Default number of breath cycles for one complete round.",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "recommendedDuration": {
+      "type": "string",
+      "description": "Suggested total time to perform the exercise (e.g., '5-10 minutes').",
+      "pattern": "^[0-9]+-?[0-9]* (minutes?|seconds?)$"
+    },
+    "benefits": {
+      "type": "array",
+      "description": "A list of benefits associated with the exercise.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "minItems": 0,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "category": {
+      "type": "string",
+      "description": "Category of the exercise.",
+      "enum": [
+        "Relaxation",
+        "Energizing",
+        "Focus",
+        "Sleep",
+        "Stress Relief",
+        "Meditation",
+        "Recovery",
+        "Performance",
+        "Anxiety Management",
+        "Other"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "description": "Additional tags for categorization and search.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50
+      },
+      "minItems": 0,
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "difficulty": {
+      "type": "string",
+      "description": "Difficulty level of the exercise.",
+      "enum": ["Beginner", "Intermediate", "Advanced"]
+    },
+    "media": {
+      "type": "object",
+      "description": "Media files associated with the exercise.",
+      "properties": {
+        "image": {
+          "type": "string",
+          "description": "Filename or URL for a representative image.",
+          "format": "uri-reference"
+        },
+        "audioGuide": {
+          "type": "string",
+          "description": "Filename or URL for an optional guided audio file.",
+          "format": "uri-reference"
+        },
+        "video": {
+          "type": "string",
+          "description": "Filename or URL for an optional instructional video.",
+          "format": "uri-reference"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata about the exercise.",
+      "properties": {
+        "author": {
+          "type": "string",
+          "description": "Person or organization who created or documented this exercise."
+        },
+        "source": {
+          "type": "string",
+          "description": "Original source or tradition of the exercise."
+        },
+        "dateCreated": {
+          "type": "string",
+          "description": "Date when this exercise definition was created.",
+          "format": "date"
+        },
+        "version": {
+          "type": "string",
+          "description": "Version of this specific exercise definition.",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["id", "name", "description", "instructions", "timings", "cycles"],
+  "additionalProperties": false
+}

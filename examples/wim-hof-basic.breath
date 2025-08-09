@@ -1,0 +1,29 @@
+{
+  "id": "wim-hof-basic",
+  "name": "Wim Hof Method - Basic Round",
+  "description": "An energizing breathing technique developed by Wim Hof that combines rapid breathing with breath retention. Based on ancient yoga and meditation practices from the Himalayas. This method may help influence the autonomic nervous system and immune response. CAUTION: Should not be practiced in water or while driving.",
+  "instructions": "Sit or lie down comfortably. Take 30 deep, powerful breaths: breathe in fully through the nose or mouth, then breathe out through the mouth in a relaxed way. After the 30th breath, breathe out 90% and hold your breath for as long as comfortable. When you feel the urge to breathe, take a deep recovery breath and hold for 15 seconds. This completes one round. Repeat for 3 rounds total.",
+  "timings": {
+    "in": 2,
+    "out": 2
+  },
+  "cycles": 30,
+  "recommendedDuration": "10-15 minutes",
+  "benefits": [
+    "Increases Energy and Alertness",
+    "May Improve Cold Tolerance",
+    "Potentially Enhances Immune Function",
+    "May Reduce Inflammation",
+    "Improves Mental Resilience",
+    "Increases Adrenaline Production",
+    "May Influence Autonomic Nervous System",
+    "Builds Stress Tolerance"
+  ],
+  "category": "Energizing",
+  "difficulty": "Advanced",
+  "tags": ["energy", "cold-exposure", "immune", "wim-hof", "breathwork", "hyperventilation", "advanced"],
+  "metadata": {
+    "author": "Wim Hof",
+    "source": "Wim Hof Method"
+  }
+}
