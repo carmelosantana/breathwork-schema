@@ -107,7 +107,7 @@ def validate_example_files():
 
 def main():
     """Main function to run all validations."""
-    print("Breathwork Schema Test Runner v0.1.0")
+    print("Breathwork Schema Test Runner v0.2.0")
     print()
     
     # Run comprehensive tests

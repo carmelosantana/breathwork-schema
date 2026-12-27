@@ -8,6 +8,14 @@
     "out": 2
   },
   "cycles": 30,
+  "rounds": 3,
+  "stages": [
+    { "repeat": 30, "steps": [{ "type": "in", "seconds": 2 }, { "type": "out", "seconds": 2 }] },
+    { "steps": [{ "type": "holdAfterOut", "until": "ready" }] },
+    { "steps": [{ "type": "in", "seconds": 2 }, { "type": "hold", "seconds": 15 }] },
+    { "steps": [{ "type": "rest", "until": "ready" }] }
+  ],
+  "safety": "Sit or lie down. Never practise in or near water, or while driving. Stop if you feel unwell.",
   "recommendedDuration": "10-15 minutes",
   "benefits": [
     "Increases Energy and Alertness",

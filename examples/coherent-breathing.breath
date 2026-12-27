@@ -1,0 +1,15 @@
+{
+  "id": "coherent-breathing",
+  "name": "Coherent Breathing",
+  "description": "Slow, even breathing at about five and a half breaths a minute.",
+  "instructions": "Sit or lie down. Breathe in through your nose for 5.5 seconds, then out for 5.5 seconds, without a pause between them.",
+  "timings": {
+    "in": 5.5,
+    "out": 5.5
+  },
+  "cycles": 27,
+  "recommendedDuration": "5 minutes",
+  "category": "Relaxation",
+  "difficulty": "Beginner",
+  "tags": ["slow", "even"]
+}

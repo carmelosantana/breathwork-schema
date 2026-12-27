@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests for the Breathwork Schema v0.1.0
+Tests for the Breathwork Schema v0.2.0
 
 This test suite validates:
 1. The schema file itself is a valid JSON Schema
@@ -58,7 +58,7 @@ class TestBreathworkSchema(unittest.TestCase):
     
     def test_schema_version_and_metadata(self):
         """Test schema metadata is correct."""
-        self.assertEqual(self.schema.get('version'), '0.1.0')
+        self.assertEqual(self.schema.get('version'), '0.2.0')
         self.assertEqual(self.schema.get('type'), 'object')
         self.assertIn('Breathwork Exercise Schema', self.schema.get('title', ''))
     
@@ -81,11 +81,11 @@ class TestBreathworkSchema(unittest.TestCase):
         # Check required timing properties
         self.assertEqual(set(timings['required']), {'in', 'out'})
         
-        # Check all timing properties are integers
+        # Check all timing properties are numbers, so 5.5 seconds is allowed
         timing_props = timings['properties']
         for prop in ['in', 'out', 'hold', 'holdAfterOut']:
             self.assertIn(prop, timing_props)
-            self.assertEqual(timing_props[prop]['type'], 'integer')
+            self.assertEqual(timing_props[prop]['type'], 'number')
     
     def test_category_enum_values(self):
         """Test that category has valid enum values."""
@@ -363,6 +363,70 @@ class TestBreathworkSchemaValidation(unittest.TestCase):
             self.validator.validate(exercise2)
 
 
+class TestStagesAndRounds(unittest.TestCase):
+    """Version 0.2: part-seconds, stages, rounds, open steps, safety and minimum age."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(SCHEMA_PATH, 'r') as f:
+            cls.validator = Draft202012Validator(json.load(f))
+
+    def exercise(self, **more):
+        return {
+            "id": "test", "name": "Test", "description": "Test", "instructions": "Test",
+            "timings": {"in": 4, "out": 4}, "cycles": 5, **more
+        }
+
+    def stage(self, *steps, **more):
+        return self.exercise(stages=[{"steps": list(steps), **more}])
+
+    def assertAllowed(self, exercise):
+        self.assertEqual([e.message for e in self.validator.iter_errors(exercise)], [])
+
+    def assertRefused(self, exercise):
+        self.assertFalse(self.validator.is_valid(exercise))
+
+    def test_part_seconds(self):
+        self.assertAllowed(self.exercise(timings={"in": 5.5, "out": 5.5}))
+        self.assertRefused(self.exercise(timings={"in": 0, "out": 4}))
+
+    def test_two_inhales_in_one_breath(self):
+        self.assertAllowed(self.stage(
+            {"type": "in", "seconds": 2}, {"type": "in", "seconds": 1}, {"type": "out", "seconds": 6}, repeat=15))
+
+    def test_a_hold_that_ends_when_the_person_is_ready(self):
+        for kind in ("hold", "holdAfterOut", "rest"):
+            self.assertAllowed(self.stage({"type": kind, "until": "ready"}))
+        for kind in ("in", "out"):
+            self.assertRefused(self.stage({"type": kind, "until": "ready"}))
+
+    def test_a_step_is_timed_or_open_never_both_or_neither(self):
+        self.assertRefused(self.stage({"type": "hold"}))
+        self.assertRefused(self.stage({"type": "hold", "seconds": 15, "until": "ready"}))
+        self.assertRefused(self.stage({"type": "hold", "until": "later"}))
+        self.assertRefused(self.stage({"type": "hold", "seconds": 0}))
+        self.assertRefused(self.stage({"type": "sneeze", "seconds": 1}))
+
+    def test_stages_need_steps(self):
+        self.assertRefused(self.exercise(stages=[]))
+        self.assertRefused(self.exercise(stages=[{"steps": []}]))
+        self.assertRefused(self.stage({"type": "in", "seconds": 2}, repeat=0))
+
+    def test_rounds_safety_and_minimum_age(self):
+        self.assertAllowed(self.exercise(rounds=3, safety="Never in or near water.", minimumAge=18))
+        for bad in ({"rounds": 0}, {"rounds": 2.5}, {"safety": ""}, {"minimumAge": -1}):
+            self.assertRefused(self.exercise(**bad))
+
+    def test_the_wim_hof_example_has_its_hold_in_the_data(self):
+        with open(EXAMPLES_PATH / "wim-hof-basic.breath", 'r') as f:
+            example = json.load(f)
+        steps = [s for stage in example["stages"] for s in stage["steps"]]
+        self.assertIn({"type": "holdAfterOut", "until": "ready"}, steps)
+        self.assertIn({"type": "hold", "seconds": 15}, steps)
+        self.assertEqual(example["rounds"], 3)
+        self.assertIn("water", example["safety"])
+
+
 def run_tests():
     """Run all tests and return results."""
     # Create test suite
@@ -373,6 +437,7 @@ def run_tests():
     suite.addTests(loader.loadTestsFromTestCase(TestBreathworkSchema))
     suite.addTests(loader.loadTestsFromTestCase(TestBreathworkExamples))
     suite.addTests(loader.loadTestsFromTestCase(TestBreathworkSchemaValidation))
+    suite.addTests(loader.loadTestsFromTestCase(TestStagesAndRounds))
     
     # Run tests
     runner = unittest.TextTestRunner(verbosity=2)

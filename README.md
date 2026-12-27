@@ -3,7 +3,7 @@
 An open source JSON schema for defining breathwork exercises in a standardized format.
 
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0%201.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/)
-[![Schema Version](https://img.shields.io/badge/Schema%20Version-0.1.0-blue.svg)](./schema.json)
+[![Schema Version](https://img.shields.io/badge/Schema%20Version-0.2.0-blue.svg)](./schema.json)
 
 ## Overview
 
@@ -98,15 +98,41 @@ print('Valid!')
 
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
-| `in` | integer | ✓ | Inhalation duration (seconds) |
-| `out` | integer | ✓ | Exhalation duration (seconds) |
-| `hold` | integer |  | Hold after inhalation (seconds) |
-| `holdAfterOut` | integer |  | Hold after exhalation (seconds) |
+| `in` | number | ✓ | Inhalation duration (seconds) |
+| `out` | number | ✓ | Exhalation duration (seconds) |
+| `hold` | number |  | Hold after inhalation (seconds) |
+| `holdAfterOut` | number |  | Hold after exhalation (seconds) |
+
+### Stages and rounds (0.2.0)
+
+One repeated cycle cannot describe a double inhale, or rounds with a hold that lasts as long as the person likes. Add `stages` for those. An app that reads `stages` plays them in order, `rounds` times. `timings` and `cycles` stay required, as a summary of the main breathing for simpler apps.
+
+```json
+"rounds": 3,
+"stages": [
+  { "repeat": 30, "steps": [{ "type": "in", "seconds": 2 }, { "type": "out", "seconds": 2 }] },
+  { "steps": [{ "type": "holdAfterOut", "until": "ready" }] },
+  { "steps": [{ "type": "in", "seconds": 2 }, { "type": "hold", "seconds": 15 }] },
+  { "steps": [{ "type": "rest", "until": "ready" }] }
+]
+```
+
+| Step property | Type | Description |
+|---|---|---|
+| `type` | string | `in`, `hold` (full lungs), `out`, `holdAfterOut` (empty lungs) or `rest` (ordinary breathing) |
+| `seconds` | number | How long the step lasts |
+| `until` | string | `ready`: the person ends the step. Use it instead of `seconds`, for holds and rests only |
+
+A last `rest` in the last round can be skipped.
 
 ### Optional Properties
 
 | Property | Type | Description |
 |----------|------|-------------|
+| `rounds` | integer | How many times to go through `stages` |
+| `stages` | array | The full sequence of one round, see above |
+| `safety` | string | A warning to show before the exercise starts |
+| `minimumAge` | integer | Youngest age the exercise is meant for |
 | `recommendedDuration` | string | Suggested practice time |
 | `benefits` | array | List of exercise benefits |
 | `category` | string | Exercise category (see categories below) |
@@ -210,7 +236,7 @@ This schema follows [Semantic Versioning](https://semver.org/):
 - **Minor version** (0.x.0): New optional properties or categories
 - **Patch version** (0.0.x): Bug fixes, documentation, or clarifications
 
-Current version: `0.1.0`
+Current version: `0.2.0`. Every 0.1.0 file is still valid.
 
 ## License
 
