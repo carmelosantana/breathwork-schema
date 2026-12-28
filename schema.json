@@ -1,9 +1,9 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://breathwork-schema.org/v0.1.0/schema.json",
+  "$id": "https://breathwork-schema.org/v0.2.0/schema.json",
   "title": "Breathwork Exercise Schema",
   "description": "A schema for defining breathwork exercises in a standardized format.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "object",
   "properties": {
     "id": {
@@ -32,28 +32,28 @@
     },
     "timings": {
       "type": "object",
-      "description": "Timing parameters for a single breath cycle in seconds.",
+      "description": "Timing parameters for a single breath cycle in seconds. Parts of a second are allowed.",
       "properties": {
         "in": {
-          "type": "integer",
+          "type": "number",
           "description": "Duration for inhalation in seconds.",
-          "minimum": 1,
+          "exclusiveMinimum": 0,
           "maximum": 60
         },
         "hold": {
-          "type": "integer",
+          "type": "number",
           "description": "Duration to hold breath after inhalation in seconds.",
           "minimum": 0,
           "maximum": 120
         },
         "out": {
-          "type": "integer",
+          "type": "number",
           "description": "Duration for exhalation in seconds.",
-          "minimum": 1,
+          "exclusiveMinimum": 0,
           "maximum": 60
         },
         "holdAfterOut": {
-          "type": "integer",
+          "type": "number",
           "description": "Duration to hold breath after exhalation in seconds (optional).",
           "minimum": 0,
           "maximum": 120
@@ -67,6 +67,50 @@
       "description": "Default number of breath cycles for one complete round.",
       "minimum": 1,
       "maximum": 100
+    },
+    "rounds": {
+      "type": "integer",
+      "description": "How many times to go through every stage. One when absent.",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "stages": {
+      "type": "array",
+      "description": "The full sequence of one round, for exercises that a single repeated cycle cannot describe. When present, play these instead of 'timings' and 'cycles', which then summarise the main breathing for simpler apps.",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "repeat": {
+            "type": "integer",
+            "description": "How many times to go through the steps. One when absent.",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "steps": {
+            "type": "array",
+            "description": "Steps in order. Two inhales in a row are a breath with a top-up.",
+            "minItems": 1,
+            "maxItems": 10,
+            "items": { "$ref": "#/definitions/step" }
+          }
+        },
+        "required": ["steps"],
+        "additionalProperties": false
+      }
+    },
+    "safety": {
+      "type": "string",
+      "description": "A warning to show before the exercise starts.",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "minimumAge": {
+      "type": "integer",
+      "description": "Youngest age the exercise is meant for, in years.",
+      "minimum": 0,
+      "maximum": 120
     },
     "recommendedDuration": {
       "type": "string",
@@ -167,5 +211,37 @@
     }
   },
   "required": ["id", "name", "description", "instructions", "timings", "cycles"],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "definitions": {
+    "step": {
+      "type": "object",
+      "description": "One part of a breath. It lasts a number of seconds, or until the person is ready.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "'hold' is with full lungs, 'holdAfterOut' with empty lungs, 'rest' is ordinary breathing.",
+          "enum": ["in", "hold", "out", "holdAfterOut", "rest"]
+        },
+        "seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "until": {
+          "type": "string",
+          "description": "The person ends this step. Only for holds and rests.",
+          "enum": ["ready"]
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["seconds"] },
+        {
+          "required": ["until"],
+          "properties": { "type": { "enum": ["hold", "holdAfterOut", "rest"] } }
+        }
+      ]
+    }
+  }
 }
